@@ -79,10 +79,10 @@ var innerFunction1 = parentFunction()
 
 innerFunction1() // window
 
-// 无法改变this指向（还是指向window）
+// 无法改变this指向
 parentFunction().call(obj) // window
 
-// 无法改变this指向（还是指向window）
+// 无法改变this指向
 var innerFunction2 = parentFunction().bind(obj)
 
 innerFunction2() // window
