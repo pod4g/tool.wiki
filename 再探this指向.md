@@ -55,6 +55,51 @@
 
 ```
 
+### 第四个例子（箭头函数的绑定）
+
+箭头函数没有自己的this绑定，绑定的是父函数内的this，也就是说，只有父函数的this改变，箭头函数的this才改变，我们无法**直接**改变箭头函数的this指向
+
+例如
+
+```javascript
+var name = 'window'
+
+var obj = {
+  name: 'obj'
+}
+
+
+function parentFunction () {
+  return () => console.log(this.name)
+}
+
+parentFunction()() // window
+
+var innerFunction1 = parentFunction()
+
+innerFunction1() // window
+
+// 无法改变this指向（还是指向window）
+parentFunction().call(obj) // window
+
+// 无法改变this指向（还是指向window）
+var innerFunction2 = parentFunction().bind(obj)
+
+innerFunction2() // window
+
+// 我们来试试改变外部函数的this指向
+var innerFunction3 = parentFunction.call(obj)
+
+// 改变了外部函数this指向，箭头函数的this也跟着变了
+innerFunction3() // obj
+
+// 再试试bind，发现也是同上
+var innerFunction4 = parentFunction.bind(obj)()
+
+innerFunction4() // obj
+
+```
+
 ### 结论
 
 1. 普通函数调用，this为全局对象或是undefined
