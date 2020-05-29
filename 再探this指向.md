@@ -273,5 +273,6 @@ const Bar = globalFunction.bind(obj);
 const bar = new Bar();
 console.log(obj.a, '--', bar.a) // obj -- globalFunction
 
-
 ```
+
+https://juejin.im/post/5e88b054f265da47c35d7418
