@@ -247,3 +247,31 @@ personA.show4()()
 personA.show4().call(personB)
 personA.show4.call(personB)()
 ```
+
+### this绑定的几种类型
+
+默认绑定（非严格模式情况下，this 指向 window, 严格模式下，this指向 undefined。）
+隐式绑定（如果函数调用时，前面存在调用它的对象，那么this就会隐式绑定到这个对象上）
+显式绑定（函数通过 call()、apply()、bind()调用，this 指向被绑定的对象。）
+new 绑定（函数被 new 调用，this 指向由 new 新构造出来的这个对象。）
+
+绑定优先级：
+
+new 绑定 > 显式绑定 > 隐式绑定 > 默认绑定
+
+```javascript
+function globalFunction() {
+  this.a = 'globalFunction';
+}
+
+let obj = {
+  name: 'obj'
+};
+// 1、bind
+const Bar = globalFunction.bind(obj);
+// 2、new
+const bar = new Bar();
+console.log(obj.a, '--', bar.a) // obj -- globalFunction
+
+
+```
