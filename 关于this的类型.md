@@ -39,7 +39,7 @@ var nt2 = t.bind(void 0)
 
 nt2() // window
 ```
-在严格模式下，绑定的是什么，就是什么（故如果在函数中使用`this.属性` 在严格模式下会引起TypeError: Cannot read property 'length' of null）
+在严格模式下，绑定的是什么，就是什么（故如果在函数中使用`this.属性` 在严格模式下会引起TypeError: Cannot read property '属性' of null）
 
 ```javascript
 'use strict'
