@@ -6,7 +6,7 @@
 console.log(exports === module.exports) // true
 ```
 
-2. 其次导出的永远都是`module.exports`所指向的对象
+2. **其次导出的永远都是`module.exports`所指向的对象**
 
 ```javascript
 // a.js
