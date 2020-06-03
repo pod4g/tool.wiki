@@ -28,7 +28,7 @@ const b = require('./b')
 const c = require('./c')
 const d = require('./d')
 
-console.log(a) // {}
+console.log(a) // {} ，注意：并不是['a.js']，原因见下面的说明
 console.log(b) // ['b.js']
 console.log(c) // {c: ['c.js']}
 console.log(d) // {d: ['d.js']}
