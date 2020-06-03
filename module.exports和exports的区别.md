@@ -34,7 +34,7 @@ console.log(c) // {c: ['c.js']}
 console.log(d) // {d: ['d.js']}
 ```
 
-因为导出的对象永远都是`module.exports`所指向的对象，所以就会造成当 `exports = ['x']`的时候，这个`['x']`，并不会被导出，因为`module.exports`并没有指向它
+因为导出的对象永远都是`module.exports`所指向的对象，所以就会造成当 `exports = ['a.js']`的时候，这个`['a.js']`，并不会被导出，因为`module.exports`并没有指向它
 
 那么既然有了为什么要定义`exports`别名呢？这是为了解决下面的问题：
 
