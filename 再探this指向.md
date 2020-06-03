@@ -276,3 +276,15 @@ console.log(obj.a, '--', bar.a) // obj -- globalFunction
 ```
 
 https://juejin.im/post/5e88b054f265da47c35d7418
+
+### 箭头函数无法作为构造器使用
+
+构造函数内的`this`指向，是指向`new`操作符产生的对象的，由于箭头函数没有自己的`this`绑定，所以无法使用当成构造器使用它，会报`TypeError`
+
+```javascript
+var Person = () => { this.name = name; }
+var p = new Person()
+VM386:1 Uncaught TypeError: Person is not a constructor
+    at <anonymous>:1:9
+```
+
