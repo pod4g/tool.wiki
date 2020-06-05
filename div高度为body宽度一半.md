@@ -36,6 +36,8 @@ body { position: relative }
 
 关键点在于：**padding不管是设置上下还是左右百分比值，其参考的都是父容器的width**
 
+> 基于上述技巧，可以实现纯css的响应式正方形
+
 ```css
 * {margin: 0; padding: 0}
 
