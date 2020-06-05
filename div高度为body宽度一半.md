@@ -52,6 +52,7 @@ body { position: relative }
   aligin-items: center;
   /* 设置为1，让其高度等于font-size，这样就可以用calc了 */
   line-hegiht: 1;
+  // 因为line-height = 1，故其`A`字符的高度即为`font-size`，即20px，上下平分这20px，所以都要减去10px
   padding-top: calc(25% - 10px);
   padding-bottom: calc(25% - 10px);
 }
